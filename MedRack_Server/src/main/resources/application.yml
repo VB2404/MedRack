@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: med-rack
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      enabled: true
+  web:
+    resources:
+      add-mappings: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medrackDB
+    username: postgres
+    password: 5868
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Pinata API Configuration
+pinata:
+  api:
+    key: ${PINATA_API_KEY:a32630d870233e78400b}
+    secret: ${PINATA_API_SECRET:325abae5cb1f501d9078ccae1114508fda747976bdfde4db0f46397b17350532}
+
+# Logging configuration
+logging:
+  level:
+    org.example: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+#blockchain
+eth:
+  node:
+    url: http://127.0.0.1:8545   # Hardhat local RPC
+  private:
+    key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80  # Account #0 private key
+  contract:
+    address: 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512 # Your deployed contract address
